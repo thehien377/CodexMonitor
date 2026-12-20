@@ -1,0 +1,44 @@
+{
+  "name": "codex-monitor",
+  "displayName": "Codex Plan Limits",
+  "description": "Show your Codex plan limits in the VS Code status bar.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thehien377/CodexMonitor.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "extensionKind": ["ui"],
+  "main": "./extension.js",
+  "files": ["extension.js", "codex.js", "README.md"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "codexMonitor.refresh",
+        "title": "Refresh Plan Limits",
+        "category": "Codex Monitor"
+      }
+    ],
+    "configuration": {
+      "title": "Codex Monitor",
+      "properties": {
+        "codexMonitor.executablePath": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Absolute path to the Codex executable. Leave empty to use the bundled Codex executable or find it on PATH. On Windows, use the .exe file."
+        }
+      }
+    }
+  }
+}
